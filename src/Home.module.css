@@ -1,6 +1,9 @@
 .filterRow {
   display: flex;
   justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   padding: 15px 24px 15px;
   border-bottom: 1px solid #c2c2c2;
   background-color: #F9F9F8;
@@ -11,7 +14,7 @@
   text-align: center;
   margin: 0;
   font-weight: bold;
-  font-size: 4rem;
+  font-size: clamp(2rem, 6vw, 4rem);
   color: rgb(85, 84, 84);
 }
 
@@ -30,6 +33,7 @@
   /*width: 1126px;*/
   width: 1500px;
   max-width: 100%;
+  min-width: 0;
   margin: 0 auto;
   text-align: center;
   min-height: 100svh;
@@ -190,10 +194,14 @@
 
 .productBar {
   display: grid;
-  grid-template-columns: 0.7fr 0.7fr 0.8fr 1.4fr 1.2fr;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
   gap: 16px;
   padding: 0 20px;
+  width: 100%;
   max-width: 1920px;
+  min-width: 0;
+  margin: 0 auto;
+  box-sizing: border-box;
   justify-content: center;
 }
 
@@ -218,4 +226,64 @@
   background-size: contain;
   cursor: pointer;
   transform: translateX(30px);
+}
+
+@media (max-width: 900px) {
+  .productBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .productBar > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .filterRow {
+    padding: 12px 12px;
+  }
+
+  .categoryTitle {
+    font-size: clamp(1.75rem, 9vw, 2.5rem);
+  }
+
+  .home {
+    gap: 16px;
+    padding: 16px 12px;
+  }
+
+  .productBar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .productBar > div:last-child {
+    grid-column: auto;
+  }
+
+  .productBar select,
+  .productBar input {
+    font-size: 1rem;
+  }
+
+  .sortSelect,
+  .brandSelect,
+  .colorSelect,
+  .ratingSelect,
+  .inCategorySearchBar {
+    padding-left: 48px;
+    padding-right: 40px;
+    background-position: left 12px center, right 12px center;
+  }
+
+  .inCategorySearchBar {
+    background-position: left 12px center;
+  }
+
+  .inCategorySearchBar::-webkit-search-cancel-button {
+    transform: none;
+  }
 }

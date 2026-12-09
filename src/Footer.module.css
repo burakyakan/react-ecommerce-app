@@ -83,7 +83,7 @@ footer a {
 
 @media (max-width: 600px) {
   footer {
-    padding: 20px 12px 0;
+    padding: 20px 0 0;
   }
 
   footer a {
@@ -111,5 +111,6 @@ footer a {
 
   .legalNo {
     line-height: 1.2;
+    margin-bottom: 10px;
   }
 }

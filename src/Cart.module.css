@@ -75,3 +75,62 @@
     width: 230px;
   }
 }
+
+@media (max-width: 900px) {
+  .contentBox {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .cartInfoBox {
+    min-width: 0;
+    height: auto;
+    min-height: 360px;
+  }
+
+  .toCheckOutButton {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .mainBox h2 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .contentBox {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .cartInfoBox {
+    margin: 12px 0;
+    padding: 20px;
+    border-radius: 28px;
+  }
+
+  .cartInfoBox h3 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .toCheckOutButton {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .promoCodeBox {
+    max-width: 100%;
+  }
+
+  .promoCodeBox input {
+    min-width: 0;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .promoCodeBox button {
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+}
