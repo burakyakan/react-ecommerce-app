@@ -1,8 +1,10 @@
 .mainBox {
-  margin: 40px 275px 60px 275px;
+  width: min(900px, calc(100% - 32px));
+  box-sizing: border-box;
+  margin: 40px auto 60px;
 
   & h2 {
-    font-size: 4rem;
+    font-size: clamp(2.25rem, 7vw, 4rem);
     color: #555454;
   }
   
@@ -26,13 +28,17 @@
   
   & img {
     width: 200px;
+    max-width: 100%;
   }
 
   & ul {
-    width: 750px;
+    width: 100%;
+    max-width: 750px;
+    box-sizing: border-box;
     text-align: justify;
     font-size: 1.2rem;
-    margin-left: 50px;
+    margin-left: 0;
+    padding-left: 24px;
   }
 
   & ul li:not(:last-child) {
@@ -48,6 +54,7 @@
   }
 
   & details {
+    box-sizing: border-box;
     background: #ffffff;
     margin-bottom: 10px;
     border-radius: 20px;
@@ -67,6 +74,7 @@
     font-weight: 500;
     list-style: none;
     cursor: pointer;
+    padding-left: 32px;
     background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMmMyYzIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jaGV2cm9uLXJpZ2h0LWljb24gbHVjaWRlLWNoZXZyb24tcmlnaHQiPjxwYXRoIGQ9Im05IDE4IDYtNi02LTYiLz48L3N2Zz4=");
     background-repeat: no-repeat;
     background-position: left center;
@@ -98,5 +106,37 @@ p.centered {
 .date {
   margin-top: -30px;
   color: #555454;
+}
+
+@media (max-width: 600px) {
+  .mainBox {
+    width: calc(100% - 32px);
+    margin: 28px auto 40px;
+  }
+
+  .contentBox {
+    & p,
+    & ul {
+      font-size: 1rem;
+    }
+
+    & h3 {
+      font-size: 1.4rem;
+      margin-top: 40px;
+    }
+
+    & details {
+      padding: 16px;
+      border-radius: 14px;
+    }
+
+    & details > summary {
+      font-size: 1.1rem;
+    }
+  }
+
+  .date {
+    margin-top: -16px;
+  }
 }
 

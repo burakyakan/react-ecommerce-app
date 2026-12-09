@@ -1,38 +1,49 @@
 .mainBox {
-  margin: 40px 275px 100px 275px;
+  box-sizing: border-box;
+  width: min(970px, calc(100% - 48px));
+  margin: 40px auto 100px;
 
   & h2 {
-    font-size: 4rem;
+    font-size: clamp(2.25rem, 6vw, 4rem);
     color: #555454;
+    overflow-wrap: anywhere;
   }
   
 }
 
 .contentBox {
+  box-sizing: border-box;
   color: #2d2d2d;
 
   & p {
     margin-bottom: 30px;
     text-align: justify;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    overflow-wrap: anywhere;
   }
 
   & h3 {
-    font-size: 1.7rem;
+    font-size: clamp(1.35rem, 4vw, 1.7rem);
     margin-top: 60px;
     margin-bottom: 15px;
     color: #65522d;
+    overflow-wrap: anywhere;
   }
   
   & img {
     width: 200px;
+    max-width: 100%;
+    height: auto;
   }
 
   & ul {
-    width: 750px;
+    width: min(750px, 100%);
     text-align: justify;
-    font-size: 1.2rem;
-    margin-left: 50px;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    margin-left: 0;
+    padding-left: 30px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
   }
 
   & ul li:not(:last-child) {
@@ -71,5 +82,31 @@ p.centered {
 
 .bottomText {
   margin-top: 75px;
+}
+
+@media (max-width: 600px) {
+  .mainBox {
+    width: calc(100% - 32px);
+    margin-top: 24px;
+    margin-bottom: 60px;
+  }
+
+  .contentBox {
+    & p {
+      text-align: left;
+    }
+
+    & h3 {
+      margin-top: 40px;
+    }
+  }
+
+  .date {
+    margin-top: -15px;
+  }
+
+  .bottomText {
+    margin-top: 48px;
+  }
 }
 

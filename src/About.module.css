@@ -1,5 +1,7 @@
 .mainBox {
-  margin: 40px 275px 60px 275px;
+  box-sizing: border-box;
+  width: min(100% - 48px, 1000px);
+  margin: 40px auto 60px;
 
   & h2 {
     font-size: 4rem;
@@ -9,7 +11,9 @@
 }
 
 .contentBox {
+  box-sizing: border-box;
   color: #2d2d2d;
+  overflow-wrap: anywhere;
 
   & p {
     margin-bottom: 30px;
@@ -25,7 +29,10 @@
   }
   
   & img {
-    width: 200px;
+    display: block;
+    width: min(200px, 100%);
+    height: auto;
+    margin-inline: auto;
   }
   
 }
@@ -50,4 +57,31 @@ p.centered {
 
 .ceoName {
   font-size: 1.7rem;
+}
+
+@media (max-width: 600px) {
+  .mainBox {
+    width: calc(100% - 32px);
+    margin: 24px auto 40px;
+
+    & h2 {
+      font-size: clamp(2rem, 9vw, 3rem);
+    }
+  }
+
+  .contentBox {
+    & p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    & h3 {
+      font-size: 1.4rem;
+      margin-top: 40px;
+    }
+  }
+
+  .ceoName {
+    font-size: 1.4rem;
+  }
 }

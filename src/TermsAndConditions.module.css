@@ -64,3 +64,49 @@ p.centered {
   margin-top: -30px;
   color: #555454;
 }
+
+@media (max-width: 1200px) {
+  .mainBox {
+    margin: 40px 6vw 60px;
+  }
+
+  .contentBox ul {
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    padding-left: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .mainBox {
+    margin: 24px 16px 40px;
+  }
+
+  .mainBox h2 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .contentBox p,
+  .contentBox ul {
+    font-size: 1rem;
+  }
+
+  .contentBox p {
+    text-align: left;
+  }
+
+  .contentBox h3 {
+    margin-top: 40px;
+    font-size: 1.4rem;
+  }
+
+  .contentBox img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .date {
+    margin-top: -18px;
+  }
+}

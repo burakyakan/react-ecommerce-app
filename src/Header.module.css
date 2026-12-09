@@ -1,32 +1,39 @@
 header {
-border-bottom: 1px solid #c2c2c2;
-border-top: 1px solid #c2c2c2;
-background-color: #ececed;
-margin: 0;
-/* #e2e1e4 */
-display: flex;
-justify-content: space-around;
-align-items: center;
-height: 100px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border-bottom: 1px solid #c2c2c2;
+  border-top: 1px solid #c2c2c2;
+  background-color: #ececed;
+  margin: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100px;
 }
 
 header h1 {
-    text-align: left;
-    
+  text-align: left;
+  margin: 0;
 }
 
 header ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-    text-align: right;
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  text-align: right;
 }
 
 .searchBar {
   font-size: 1.2rem;
   padding: 10px;
   padding-left: 55px;
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
+  min-width: 0;
+  box-sizing: border-box;
   border: 1px rgb(194, 194, 194) solid;
   border-radius: 50px;
   background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM3NTc1NzUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1zZWFyY2gtaWNvbiBsdWNpZGUtc2VhcmNoIj48cGF0aCBkPSJtMjEgMjEtNC4zNC00LjM0Ii8+PGNpcmNsZSBjeD0iMTEiIGN5PSIxMSIgcj0iOCIvPjwvc3ZnPg==");
@@ -56,26 +63,27 @@ header ul {
 
 .logoWrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: flex-start;
   padding-left: 50px;
 }
 
-.searchWrapper {
+.searchBarWrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
 }
 
 .menuWrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: flex-end;
   padding-right: 50px;
   align-items: center;
 }
-
-
 
 .cartBox {
   background-color: #91743f;
@@ -157,11 +165,8 @@ header ul {
   transition: all 0.1s ease-in-out;
   cursor: pointer;
 
-
   & a {
     color: #ececed;
-    
-    
   }
 
   &:hover {
@@ -170,5 +175,47 @@ header ul {
       color: #ececed;
     }
   }
-  
+
+}
+
+@media (max-width: 1100px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .logoWrapper {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  .searchBarWrapper {
+    flex: 1 1 100%;
+    order: 1;
+  }
+
+  .menuWrapper {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  header ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .cartBox,
+  .accountBox,
+  .favoritesBox {
+    width: auto;
+    box-sizing: border-box;
+    padding: 6px 10px 8px 36px;
+    font-size: 0.9rem;
+  }
 }

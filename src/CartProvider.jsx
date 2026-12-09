@@ -7,7 +7,7 @@ function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
     const savedCart = localStorage.getItem('userCart');
     if (savedCart) {
-      return JSON.parse(savedCart);
+      return JSON.parse(savedCart); 
     }
     return [];
   });
