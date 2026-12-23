@@ -16,7 +16,7 @@ function Header({ globalSearchTerm, setGlobalSearchTerm }) {
     <header>
       <div className={style.logoWrapper}>
         <Link to={`/`}>
-          <h1><a href="#" className={style.logoText}>birazıburada</a></h1>
+          <h1 className={style.logoText}>birazıburada</h1>
         </Link>
 
       </div>
@@ -28,21 +28,22 @@ function Header({ globalSearchTerm, setGlobalSearchTerm }) {
       <div className={style.menuWrapper}>
         <nav>
           <ul>
-            <div className={style.favoritesBox}>
-              <Link to={'/favorilerim'}>
-                <li><span className={style.menuText}>Favorilerim</span></li>
+            <li>
+              <Link className={style.favoritesBox} to="/favorilerim">
+                <span className={style.menuText}>Favorilerim</span>
               </Link>
-            </div>
-            <div className={style.cartBox}>
-              <Link to={'/sepet'}>
-                <li><span className={style.menuText}>Sepet</span><span className={style.cartProductNumber}>0</span></li>
+            </li>
+            <li>
+              <Link className={style.cartBox} to="/sepet">
+                <span className={style.menuText}>Sepet</span>
+                <span className={style.cartProductNumber}>0</span>
               </Link>
-            </div>
-            <div className={style.accountBox}>
-              <Link to={'/hesabim'}>
-                <li><span className={style.menuText}>Hesabım</span></li>
+            </li>
+            <li>
+              <Link className={style.accountBox} to="/hesabim">
+                <span className={style.menuText}>Hesabım</span>
               </Link>
-            </div>  
+            </li>
           </ul>
         </nav>
       </div>

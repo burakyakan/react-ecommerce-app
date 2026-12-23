@@ -1,12 +1,11 @@
-import React from "react";
 import style from './Footer.module.css'
 import { Link } from "react-router-dom";
-import instagramIcon from './assets/instagram.svg';
-import facebookIcon from './assets/facebook.svg';
-import xIcon from './assets/x.svg';
-import tiktokIcon from './assets/tiktok.svg';
-import youtubeIcon from './assets/youtube.svg';
-import linkedinIcon from './assets/linkedin.svg';
+import instagramIcon from '../assets/instagram.svg';
+import facebookIcon from '../assets/facebook.svg';
+import xIcon from '../assets/x.svg';
+import tiktokIcon from '../assets/tiktok.svg';
+import youtubeIcon from '../assets/youtube.svg';
+import linkedinIcon from '../assets/linkedin.svg';
 
 function Footer() {
 

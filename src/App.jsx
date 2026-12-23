@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react'
-import './App.css'
-import ScrollToTop from './ScrollToTop.jsx'
-import Header from './Header.jsx'
-import Home from './Home.jsx'
-import Footer from './Footer.jsx'
-import AnnouncementBar from './AnnouncementBar';
-import ProductsDetailed from './ProductsDetailed.jsx'
-import FAQ from './Faq.jsx'
-import About from './About.jsx'
-import KVKK from './KVKK.jsx'
-import PrivacyPolicy from './PrivacyPolicy.jsx'
-import TermsAndConditions from './TermsAndConditions.jsx'
-import DistanceSalesAgreement from './DistanceSalesAgreement.jsx'
-import CustomerServices from './CustomerServices.jsx'
-import Cart from './Cart.jsx'
-import { Routes, Route, Link } from 'react-router-dom'
+import ScrollToTop from './components/ScrollToTop.jsx'
+import Header from './components/Header.jsx'
+import Home from './pages/Home.jsx'
+import Footer from './components/Footer.jsx'
+import AnnouncementBar from './components/AnnouncementBar.jsx';
+import ProductsDetailed from './pages/ProductsDetailed.jsx'
+import FAQ from './pages/Faq.jsx'
+import About from './pages/About.jsx'
+import KVKK from './pages/KVKK.jsx'
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
+import TermsAndConditions from './pages/TermsAndConditions.jsx'
+import DistanceSalesAgreement from './pages/DistanceSalesAgreement.jsx'
+import CustomerServices from './pages/CustomerServices.jsx'
+import Cart from './pages/Cart.jsx'
+import { Routes, Route } from 'react-router-dom'
+import Favorites from './pages/Favorites.jsx'
+import Account from './pages/Account.jsx'
 
 
 function App() {
@@ -22,8 +23,13 @@ function App() {
   const [globalSearchTerm, setGlobalSearchTerm] = useState("");
 
   const [favorites, setFavorites] = useState(() => {
-    const savedFavorites = localStorage.getItem("favorites");
-    return savedFavorites ? JSON.parse(savedFavorites) : [];
+    try {
+      const savedFavorites = localStorage.getItem("favorites");
+      const parsedFavorites = savedFavorites ? JSON.parse(savedFavorites) : [];
+      return Array.isArray(parsedFavorites) ? parsedFavorites : [];
+    } catch {
+      return [];
+    }
   });
 
   useEffect(() => {
@@ -31,15 +37,18 @@ function App() {
   }, [favorites]);
 
   const handleToggleFavorite = (product) => {
+    const productId = typeof product === "number" ? product : product.id;
+
     setFavorites(prevFavorites => {
-      const isAlreadyFavorite = prevFavorites.some(item => item.id === product.id);
+      const isAlreadyFavorite = prevFavorites.some(item =>
+        (typeof item === "number" ? item : item.id) === productId
+      );
+      const nextFavorites = isAlreadyFavorite
+        ? prevFavorites.filter(item => (typeof item === "number" ? item : item.id) !== productId)
+        : [...prevFavorites, typeof product === "object" ? product : productId];
 
-      if (isAlreadyFavorite) {
-        return prevFavorites.filter(item => item.id !== product.id);
-
-      } else {
-        return [...prevFavorites, product]
-      }
+      localStorage.setItem("favorites", JSON.stringify(nextFavorites));
+      return nextFavorites;
     });
   }
 
@@ -49,9 +58,11 @@ function App() {
       <AnnouncementBar></AnnouncementBar>
       <Header globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm}></Header>
       <Routes>
-        <Route path='/' element={<Home globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm} />} />
-        <Route path="/urun/:category/:brand/:title/:id" element={<ProductsDetailed globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm} />} />
+        <Route path='/' element={<Home globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm} favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
+        <Route path="/urun/:category/:brand/:title/:id" element={<ProductsDetailed globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm} favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
         <Route path='/sepet' element={<Cart />} />
+        <Route path='/favorilerim' element={<Favorites favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
+        <Route path='/hesabim' element={<Account />} />
         <Route path="/sss" element={<FAQ />} />
         <Route path="/hakkimizda" element={<About />} />
         <Route path="/kvkk-aydinlatma-metni" element={<KVKK />} />
@@ -70,4 +81,3 @@ function App() {
 }
 
 export default App
-// #6b6375 güzel bi renk

@@ -1,11 +1,8 @@
-import React, { useState } from 'react';
 import style from './CartedProduct.module.css';
 
 import { Link } from "react-router-dom";
 
 function CartedProduct(props) {
-
-  const [isClicked, setClicked] = useState(false);
 
   function addToBasket() {
     return;

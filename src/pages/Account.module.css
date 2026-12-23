@@ -1,0 +1,141 @@
+.page {
+  display: grid;
+  min-height: 58vh;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 40px 18px;
+}
+
+.card {
+  width: min(100%, 440px);
+  box-sizing: border-box;
+  padding: clamp(28px, 6vw, 44px);
+  border: 3px solid rgb(251, 251, 251);
+  border-radius: 35px;
+  background: #fff;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  text-align: center;
+}
+
+.brandMark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 16px;
+  background: #91743f;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.card h2 {
+  margin: 0;
+  color: #3d392f;
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+}
+
+.intro {
+  margin: 10px 0 28px;
+  color: #77736b;
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.form label {
+  margin-top: 8px;
+  color: #454138;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #d5d0c7;
+  border-radius: 10px;
+  background: #fff;
+  color: #2d2d2d;
+  font: inherit;
+}
+
+.form input:focus {
+  border-color: #91743f;
+  outline: 3px solid rgb(145 116 63 / 18%);
+}
+
+.form button {
+  min-height: 48px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #91743f;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.form button:hover {
+  background: #65522d;
+}
+
+.disclaimer {
+  margin: 18px 0;
+  color: #827d73;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.modeToggle {
+  display: block;
+  margin: 0 auto 18px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #70592d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.modeToggle:hover {
+  text-decoration: underline;
+}
+
+.modeToggle:focus-visible,
+.backLink:focus-visible {
+  border-radius: 4px;
+  outline: 3px solid rgb(145 116 63 / 35%);
+  outline-offset: 3px;
+}
+
+.success {
+  padding: 16px;
+  border: 1px solid #b8d7bf;
+  border-radius: 12px;
+  background: #f1f8f2;
+  color: #315d3b;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.backLink {
+  color: #70592d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}

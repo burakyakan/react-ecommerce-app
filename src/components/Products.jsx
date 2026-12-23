@@ -1,17 +1,16 @@
-import React, { useState, useEffect, useRef } from "react";
 import style from './Products.module.css'
 import { Link } from "react-router-dom";
 
 function Product(props) {
-
-  const [isClicked, setClicked] = useState(false);
 
   function addToBasket() {
     return;
   }
 
   function addToFavorites() {
-
+    if (props.onToggleFavorite) {
+      props.onToggleFavorite(props);
+    }
   }
 
   function addRatingStars() {
@@ -74,7 +73,12 @@ function Product(props) {
       <p className={style.price}>{formatPrice()}</p>
       <div className={style.buttonBox}>
         <button className={style.addToBasketButton} onClick={addToBasket}>Sepete Ekle</button>
-        <button className={style.addToFavoritesButton} onClick={addToFavorites}></button>
+        <button
+          className={`${style.addToFavoritesButton}${props.isFavorite ? ` ${style.isFavorite}` : ""}`}
+          onClick={addToFavorites}
+          aria-label={props.isFavorite ? "Favorilerden kaldır" : "Favorilere ekle"}
+          title={props.isFavorite ? "Favorilerden kaldır" : "Favorilere ekle"}
+        ></button>
       </div>
 
     </div>

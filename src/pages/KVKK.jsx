@@ -1,4 +1,3 @@
-import React from 'react';
 import style from './KVKK.module.css'
 
 function KVKK() {

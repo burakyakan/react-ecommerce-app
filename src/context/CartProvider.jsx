@@ -1,15 +1,15 @@
-import { createContext, useEffect, useState } from "react";
-
-export const CartContext = createContext();
+import { useEffect, useState } from "react";
+import { CartContext } from "./CartContext";
 
 function CartProvider({ children }) {
 
   const [cartItems, setCartItems] = useState(() => {
-    const savedCart = localStorage.getItem('userCart');
-    if (savedCart) {
-      return JSON.parse(savedCart); 
+    try {
+      const savedCart = localStorage.getItem('userCart');
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch {
+      return [];
     }
-    return [];
   });
 
   useEffect(() => {
@@ -22,7 +22,7 @@ function CartProvider({ children }) {
 
       if (existingItem) {
         return prevItems.map((item) => {
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item;
+          return item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item;
         });
       }
       else {
@@ -46,9 +46,9 @@ function CartProvider({ children }) {
 
 
   return (
-    <createContext.Provider>
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, clearCart }}>
       {children}
-    </createContext.Provider>
+    </CartContext.Provider>
   );
 
 }

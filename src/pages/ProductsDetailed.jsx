@@ -1,11 +1,9 @@
-import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import style from './ProductsDetailed.module.css'
-import productsData from './products.json'
-import { Link } from "react-router-dom";
-import Filter from './Filter';
+import productsData from '../data/products.json'
+import Filter from '../components/Filter';
 
-function ProductsDetailed({ globalSearchTerm, setGlobalSearchTerm }) {
+function ProductsDetailed({ setGlobalSearchTerm, favorites = [], onToggleFavorite }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
@@ -25,14 +23,18 @@ function ProductsDetailed({ globalSearchTerm, setGlobalSearchTerm }) {
     return <p>Ürün bulunamadı.</p>;
   }
 
-  const [isClicked, setClicked] = useState(false);
+  const isFavorite = favorites.some(item =>
+    (typeof item === "number" ? item : item?.id) === product.id
+  );
 
   function addToBasket() {
     return;
   }
 
   function addToFavorites() {
-
+    if (onToggleFavorite) {
+      onToggleFavorite(product);
+    }
   }
 
   function addRatingStars() {
@@ -77,7 +79,7 @@ function ProductsDetailed({ globalSearchTerm, setGlobalSearchTerm }) {
             <ol>
               <li>
                 <button onClick={() => navigate('/', { state: { keepPosition: true } })}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3d4047" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3d4047" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
                 </button>
               </li>
               <li>
@@ -100,12 +102,12 @@ function ProductsDetailed({ globalSearchTerm, setGlobalSearchTerm }) {
                   sessionStorage.setItem("f_color", "");
                   sessionStorage.setItem("f_rating", "");
                   sessionStorage.setItem("f_sortType", "");
-                  setGlobalSearchTerm(product.category === "Oyun" ? `${product.platform} ${product.category}` : `${product.brand} ${product.category}`);
+                  if (setGlobalSearchTerm) setGlobalSearchTerm(product.category === "Oyun" ? `${product.platform} ${product.category}` : `${product.brand} ${product.category}`);
                   navigate('/');
                 }}>{product.category === "Oyun" ? `${product.platform} ${product.category}` : `${product.brand} ${product.category}`}</button>
               </li>
               <li>
-                <button aria-current="page" onClick={() => { setGlobalSearchTerm(product.category === "Oyun" ? product.title : `${product.brand} ${product.title}`); navigate('/'); }}>{product.category === "Oyun" ? product.title : `${product.brand} ${product.title}`}</button>
+                <button aria-current="page" onClick={() => { if (setGlobalSearchTerm) setGlobalSearchTerm(product.category === "Oyun" ? product.title : `${product.brand} ${product.title}`); navigate('/'); }}>{product.category === "Oyun" ? product.title : `${product.brand} ${product.title}`}</button>
               </li>
             </ol>
           </nav>
@@ -150,7 +152,12 @@ function ProductsDetailed({ globalSearchTerm, setGlobalSearchTerm }) {
 
             <div className={style.buttonBox}>
               <button className={style.addToBasketButton} onClick={addToBasket}>Sepete Ekle</button>
-              <button className={style.addToFavoritesButton} onClick={addToFavorites}></button>
+              <button
+                className={`${style.addToFavoritesButton}${isFavorite ? ` ${style.isFavorite}` : ""}`}
+                onClick={addToFavorites}
+                aria-label={isFavorite ? "Favorilerden kaldır" : "Favorilere ekle"}
+                title={isFavorite ? "Favorilerden kaldır" : "Favorilere ekle"}
+              ></button>
             </div>
 
             <div className={style.descriptionBox}>

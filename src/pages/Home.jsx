@@ -1,15 +1,15 @@
-import React, { useMemo, useState, useEffect } from 'react';
-import Product from './Products';
-import productsData from './products.json';
+import { useState, useEffect } from 'react';
+import Product from '../components/Products.jsx';
+import productsData from '../data/products.json';
 import style from './Home.module.css';
-import Filter from './Filter';
+import Filter from '../components/Filter';
 
 //TODO: Sepete Ekleme ve Likelama fonksiyonu.
 //TODO: Sepet, favoriler ve hesabım düğmeleri çalıştır.
 //TODO: Başa dön butonu (ayrıca text sayfaları için.)
 
 
-function Home({ globalSearchTerm = "", setGlobalSearchTerm }) {
+function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onToggleFavorite }) {
 
   const [category, setCategory] = useState(() => sessionStorage.getItem("f_category") || "all");
   const [sortType, setSortType] = useState(() => sessionStorage.getItem("f_sortType") || "");
@@ -114,8 +114,7 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm }) {
 
 
 
-  const sortedProducts = useMemo(() => {
-    return [...filteredProducts].sort((a, b) => {
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
       if (sortType === "priceAsc") return a.price - b.price;
       if (sortType === "priceDesc") return b.price - a.price;
       if (sortType === "ratingDesc") return b.rating - a.rating;
@@ -126,9 +125,7 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm }) {
       if (sortType === "idAsc") return a.id - b.id;
       if (sortType === "random") return Math.random() - 0.5;
       return 0;
-    }
-    );
-  }, [filteredProducts, sortType]);
+    });
 
   const displayTitle = globalSearchTerm.trim() !== "" 
     ? `Arama Sonucu: "${globalSearchTerm}"` 
@@ -207,7 +204,8 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm }) {
             <Product key={id} id={id} category={category} brand={brand} title={title} imgUrl={imgUrl} price={price}
               ram={ram} rom={rom} color={color} rating={rating} screenSize={screenSize} screenResolution={screenResolution}
               screenRefreshRate={screenRefreshRate} anc={anc} connectionType={connectionType} watchSize={watchSize}
-              connectivity={connectivity} screenTechnology={screenTechnology} platform={platform} age={age} genre={genre} layout={layout} accessories={accessories}></Product>
+            connectivity={connectivity} screenTechnology={screenTechnology} platform={platform} age={age} genre={genre} layout={layout} accessories={accessories}
+            isFavorite={favorites.some(item => (typeof item === "number" ? item : item?.id) === id)} onToggleFavorite={onToggleFavorite}></Product>
           ))
         }
       </div>

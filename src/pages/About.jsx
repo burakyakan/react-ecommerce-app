@@ -1,5 +1,5 @@
 import style from './About.module.css';
-import signature from './assets/signature.png'
+import signature from '../assets/signature.png'
 
 function About() {
 

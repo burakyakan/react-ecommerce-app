@@ -1,6 +1,6 @@
 import style from './Cart.module.css';
-import productsData from './products.json';
-import CartedProduct from './CartedProduct';
+import productsData from '../data/products.json';
+import CartedProduct from '../components/CartedProduct';
 
 function Cart() {
 
