@@ -1,42 +1,69 @@
+import { useContext } from 'react';
 import style from './Cart.module.css';
-import productsData from '../data/products.json';
 import CartedProduct from '../components/CartedProduct';
+import { CartContext } from '../context/CartContext.js';
 
-function Cart() {
-
-  const cartedProduct2 = [productsData[61], productsData[55], productsData[37], productsData[85], productsData[33], productsData[22], productsData[88], productsData[59], productsData[47], productsData[47]];
-
+function Cart({ favorites = [], onToggleFavorite }) {
+  const { cartItems } = useContext(CartContext);
+  const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+  const freeShipping = subtotal >= 5000;
+  const formatPrice = (price) => `${price.toLocaleString('tr-TR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })} TL`;
 
   return (
     <div className={style.mainBox}>
       <h2>Sepet</h2>
 
       <div className={style.contentBox}>
-
         <div className={style.itemsBox}>
-          {
-            cartedProduct2.map(({ id, category, brand, title, imgUrl, price, ram, rom, color, rating, screenSize, screenResolution, screenRefreshRate, anc,
-              connectionType, watchSize, connectivity, screenTechnology, platform, age, genre, layout, accessories }) => (
-
-              <CartedProduct key={id} id={id} category={category} brand={brand} title={title} imgUrl={imgUrl} price={price}
-                ram={ram} rom={rom} color={color} rating={rating} screenSize={screenSize} screenResolution={screenResolution}
-                screenRefreshRate={screenRefreshRate} anc={anc} connectionType={connectionType} watchSize={watchSize}
-                connectivity={connectivity} screenTechnology={screenTechnology} platform={platform} age={age} genre={genre} layout={layout} accessories={accessories}></CartedProduct>
-            ))
-          }
+          {cartItems.length ? cartItems.map((item) => (
+            <CartedProduct
+              key={item.id}
+              {...item}
+              isFavorite={favorites.some((favorite) => (typeof favorite === 'number' ? favorite : favorite?.id) === item.id)}
+              onToggleFavorite={onToggleFavorite}
+            />
+          )) : <p className={style.emptyCart}>Sepetiniz boş.</p>}
         </div>
 
         <div className={style.cartInfoBox}>
-          <h3>Sepet Özeti</h3>
-          <span>Ara Toplam: { }</span>
-          <span>Kargo Ücreti: { }</span>
-          <div className={style.promoCodeBox}>
-            <input maxLength={15} type="text" placeholder='Kupon Kodu Giriniz' />
-            <button>Uygula</button>
+          <div className={style.summaryHeading}>
+            <h3>Sepet Özeti</h3>
+            <span>{itemCount} ürün</span>
           </div>
-          <button className={style.toCheckOutButton}>Sepeti Onayla</button>
-
-
+          <div className={style.summaryRows}>
+            <div className={style.summaryRow}>
+              <span>Ara toplam</span>
+              <strong>{formatPrice(subtotal)}</strong>
+            </div>
+            <div className={style.summaryRow}>
+              <span>Kargo</span>
+              <strong className={freeShipping ? style.freeShipping : ""}>
+                {freeShipping ? "Ücretsiz" : "5000 TL üzeri alışverişte ücretsiz"}
+              </strong>
+            </div>
+            <div className={style.summaryTotal}>
+              <span>Ürünler toplamı</span>
+              <strong>{formatPrice(subtotal)}</strong>
+            </div>
+          </div>
+          <p className={style.shippingNote}>
+            {freeShipping
+              ? "Siparişiniz ücretsiz kargo avantajından yararlanıyor."
+              : "Kargo ücreti ödeme adımında hesaplanır. 5000 TL ve üzeri alışverişlerde kargo ücretsizdir."}
+          </p>
+          {itemCount >= 99 && <p className={style.cartLimitNote}>Sepetiniz 99 ürün sınırına ulaştı.</p>}
+          <div className={style.promoCodeBox}>
+            <label htmlFor="cart-promo-code">İndirim kodu</label>
+            <div className={style.promoInputRow}>
+              <input id="cart-promo-code" maxLength={15} type="text" placeholder="Kupon kodu" />
+              <button type="button">Uygula</button>
+            </div>
+          </div>
+          <button className={style.toCheckOutButton} type="button">Sepeti Onayla</button>
         </div>
 
       </div>

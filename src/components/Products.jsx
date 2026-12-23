@@ -1,10 +1,26 @@
+import { useContext, useEffect, useRef, useState } from 'react';
 import style from './Products.module.css'
 import { Link } from "react-router-dom";
+import { CartContext } from '../context/CartContext.js';
+import productPath from '../utils/productPath.js';
 
 function Product(props) {
+  const { addToCart, cartItems } = useContext(CartContext);
+  const cartQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const cartLimitReached = cartQuantity >= 99;
+  const [addedToCart, setAddedToCart] = useState(false);
+  const addedTimer = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(addedTimer.current), []);
 
   function addToBasket() {
-    return;
+    const product = { ...props };
+    delete product.isFavorite;
+    delete product.onToggleFavorite;
+    addToCart(product);
+    setAddedToCart(true);
+    window.clearTimeout(addedTimer.current);
+    addedTimer.current = window.setTimeout(() => setAddedToCart(false), 2200);
   }
 
   function addToFavorites() {
@@ -42,7 +58,7 @@ function Product(props) {
 
   return (
     <div className={style.container}>
-      <Link to={`/urun/${props.category.toLowerCase().trim().replace(/İ/g, 'I').replace(/ı/g, 'i').replace(/Ğ/g, 'G').replace(/ğ/g, 'g').replace(/Ü/g, 'U').replace(/ü/g, 'u').replace(/Ş/g, 'S').replace(/ş/g, 's').replace(/Ö/g, 'O').replace(/ö/g, 'o').replace(/Ç/g, 'C').replace(/ç/g, 'c').replace(/\s+/g, "-")}/${props.brand.toLowerCase().trim().replace(/İ/g, 'I').replace(/ı/g, 'i').replace(/Ğ/g, 'G').replace(/ğ/g, 'g').replace(/Ü/g, 'U').replace(/ü/g, 'u').replace(/Ş/g, 'S').replace(/ş/g, 's').replace(/Ö/g, 'O').replace(/ö/g, 'o').replace(/Ç/g, 'C').replace(/ç/g, 'c').replace(/\s+/g, "-")}/${props.title.toLowerCase().trim().replace(/İ/g, 'I').replace(/ı/g, 'i').replace(/Ğ/g, 'G').replace(/ğ/g, 'g').replace(/Ü/g, 'U').replace(/ü/g, 'u').replace(/Ş/g, 'S').replace(/ş/g, 's').replace(/Ö/g, 'O').replace(/ö/g, 'o').replace(/Ç/g, 'C').replace(/ç/g, 'c').replace(/\s+/g, "-")}/${props.id}`}>
+      <Link to={productPath(props)}>
         <img src={props.imgUrl} alt={props.title} />
       </Link>
 
@@ -72,7 +88,22 @@ function Product(props) {
 
       <p className={style.price}>{formatPrice()}</p>
       <div className={style.buttonBox}>
-        <button className={style.addToBasketButton} onClick={addToBasket}>Sepete Ekle</button>
+        <button
+          className={`${style.addToBasketButton}${addedToCart ? ` ${style.addedToCart}` : ""}`}
+          onClick={addToBasket}
+          disabled={cartLimitReached}
+          title={cartLimitReached ? "Sepet en fazla 99 ürün içerebilir" : undefined}
+          aria-live="polite"
+        >
+          {addedToCart ? (
+            <>
+              Sepete Eklendi
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m20 6-11 11-5-5" />
+              </svg>
+            </>
+          ) : 'Sepete Ekle'}
+        </button>
         <button
           className={`${style.addToFavoritesButton}${props.isFavorite ? ` ${style.isFavorite}` : ""}`}
           onClick={addToFavorites}

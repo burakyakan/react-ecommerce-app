@@ -1,15 +1,48 @@
+import { useContext, useEffect, useRef, useState } from 'react';
 import style from './CartedProduct.module.css';
-
 import { Link } from "react-router-dom";
+import { CartContext } from '../context/CartContext.js';
+import productPath from '../utils/productPath.js';
 
 function CartedProduct(props) {
+  const { addToCart, cartItems, updateQuantity, removeFromCart } = useContext(CartContext);
+  const cartQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const quantity = Math.max(1, Number(props.quantity) || 1);
+  const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
+  const copiedTimer = useRef(null);
+  const productUrl = productPath(props);
 
-  function addToBasket() {
-    return;
+  useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
+
+  async function shareProduct() {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API is unavailable');
+      }
+
+      await navigator.clipboard.writeText(new URL(productUrl, window.location.origin).toString());
+      setCopied(true);
+      setCopyFailed(false);
+    } catch {
+      setCopied(false);
+      setCopyFailed(true);
+    }
+
+    window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => {
+      setCopied(false);
+      setCopyFailed(false);
+    }, 3000);
   }
 
-  function addToFavorites() {
-
+  function toggleFavorite() {
+    if (!props.onToggleFavorite) return;
+    const product = { ...props };
+    delete product.isFavorite;
+    delete product.onToggleFavorite;
+    delete product.quantity;
+    props.onToggleFavorite(product);
   }
 
   function addRatingStars() {
@@ -42,7 +75,7 @@ function CartedProduct(props) {
   return (
     <div className={style.container}>
       <div>
-        <Link to={`/urun/${props.category.toLowerCase().trim().replace(/İ/g, 'I').replace(/ı/g, 'i').replace(/Ğ/g, 'G').replace(/ğ/g, 'g').replace(/Ü/g, 'U').replace(/ü/g, 'u').replace(/Ş/g, 'S').replace(/ş/g, 's').replace(/Ö/g, 'O').replace(/ö/g, 'o').replace(/Ç/g, 'C').replace(/ç/g, 'c').replace(/\s+/g, "-")}/${props.brand.toLowerCase().trim().replace(/İ/g, 'I').replace(/ı/g, 'i').replace(/Ğ/g, 'G').replace(/ğ/g, 'g').replace(/Ü/g, 'U').replace(/ü/g, 'u').replace(/Ş/g, 'S').replace(/ş/g, 's').replace(/Ö/g, 'O').replace(/ö/g, 'o').replace(/Ç/g, 'C').replace(/ç/g, 'c').replace(/\s+/g, "-")}/${props.title.toLowerCase().trim().replace(/İ/g, 'I').replace(/ı/g, 'i').replace(/Ğ/g, 'G').replace(/ğ/g, 'g').replace(/Ü/g, 'U').replace(/ü/g, 'u').replace(/Ş/g, 'S').replace(/ş/g, 's').replace(/Ö/g, 'O').replace(/ö/g, 'o').replace(/Ç/g, 'C').replace(/ç/g, 'c').replace(/\s+/g, "-")}/${props.id}`}>
+        <Link to={productUrl}>
           <img src={props.imgUrl} alt={props.title} />
         </Link>
 
@@ -72,13 +105,49 @@ function CartedProduct(props) {
         </div>
         <div className={style.quantityBox}>
           <div className={style.amountChangeBox}>
-            <button className={style.decreaseAmountButton} onClick={addToBasket}></button>
-            <span className={style.amountText}>1</span>
-            <button className={style.increaseAmountButton} onClick={addToFavorites}></button>
+            <button
+              className={style.decreaseAmountButton}
+              onClick={() => updateQuantity(props.id, quantity - 1)}
+              disabled={quantity <= 1}
+              aria-label={`Decrease ${props.title} quantity`}
+              title="Adedi azalt"
+            ></button>
+            <span className={style.amountText} aria-live="polite">{quantity}</span>
+            <button
+              className={style.increaseAmountButton}
+              onClick={() => addToCart(props)}
+              disabled={cartQuantity >= 99}
+              aria-label={`Increase ${props.title} quantity`}
+              title={cartQuantity >= 99 ? "Sepet en fazla 99 ürün içerebilir" : "Adedi artır"}
+            ></button>
           </div>
-          <button className={style.removeItemButton} onClick={addToFavorites}></button>
-          <button className={style.favoriteItemButton} onClick={addToFavorites}></button>
-          <button className={style.shareItemButton} onClick={addToFavorites}></button>
+          <button
+            className={style.removeItemButton}
+            onClick={() => removeFromCart(props.id)}
+            aria-label={`Remove ${props.title} from cart`}
+            title="Sepetten kaldır"
+          ></button>
+          <button
+            className={`${style.favoriteItemButton}${props.isFavorite ? ` ${style.favoriteActive}` : ""}`}
+            onClick={toggleFavorite}
+            aria-label={props.isFavorite ? "Favorilerden çıkar" : "Favorilere ekle"}
+            aria-pressed={Boolean(props.isFavorite)}
+            title={props.isFavorite ? "Favorilerden çıkar" : "Favorilere ekle"}
+          ></button>
+          <button
+            className={style.shareItemButton}
+            style={copied ? { backgroundImage: 'none' } : undefined}
+            onClick={shareProduct}
+            aria-label={copyFailed ? "Ürün bağlantısı kopyalanamadı" : copied ? "Ürün bağlantısı kopyalandı" : "Ürün bağlantısını kopyala"}
+            title={copyFailed ? "Ürün bağlantısı kopyalanamadı" : copied ? "Ürün bağlantısı kopyalandı" : "Ürün bağlantısını kopyala"}
+            aria-live="polite"
+          >
+            {copied && (
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#65522d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m20 6-11 11-5-5" />
+              </svg>
+            )}
+          </button>
 
 
         </div>

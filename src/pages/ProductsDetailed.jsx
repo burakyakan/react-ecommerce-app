@@ -1,13 +1,21 @@
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import style from './ProductsDetailed.module.css'
 import productsData from '../data/products.json'
 import Filter from '../components/Filter';
+import { CartContext } from '../context/CartContext.js';
 
 function ProductsDetailed({ setGlobalSearchTerm, favorites = [], onToggleFavorite }) {
 
+  const { addToCart, cartItems } = useContext(CartContext);
+  const cartLimitReached = cartItems.reduce((total, item) => total + item.quantity, 0) >= 99;
+  const [addedToCart, setAddedToCart] = useState(false);
+  const addedTimer = useRef(null);
   const { id } = useParams();
   const navigate = useNavigate();
   const product = productsData.find(item => item.id === Number(id));
+
+  useEffect(() => () => window.clearTimeout(addedTimer.current), []);
 
   function handleCategoryChange(newCategory) {
     sessionStorage.setItem("f_category", newCategory);
@@ -28,7 +36,10 @@ function ProductsDetailed({ setGlobalSearchTerm, favorites = [], onToggleFavorit
   );
 
   function addToBasket() {
-    return;
+    addToCart(product);
+    setAddedToCart(true);
+    window.clearTimeout(addedTimer.current);
+    addedTimer.current = window.setTimeout(() => setAddedToCart(false), 2200);
   }
 
   function addToFavorites() {
@@ -151,7 +162,22 @@ function ProductsDetailed({ setGlobalSearchTerm, favorites = [], onToggleFavorit
             <p className={style.price}>{formatPrice()}</p>
 
             <div className={style.buttonBox}>
-              <button className={style.addToBasketButton} onClick={addToBasket}>Sepete Ekle</button>
+              <button
+                className={`${style.addToBasketButton}${addedToCart ? ` ${style.addedToCart}` : ""}`}
+                onClick={addToBasket}
+                disabled={cartLimitReached}
+                title={cartLimitReached ? "Sepet en fazla 99 ürün içerebilir" : undefined}
+                aria-live="polite"
+              >
+                {addedToCart ? (
+                  <>
+                    Sepete Eklendi
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m20 6-11 11-5-5" />
+                    </svg>
+                  </>
+                ) : 'Sepete Ekle'}
+              </button>
               <button
                 className={`${style.addToFavoritesButton}${isFavorite ? ` ${style.isFavorite}` : ""}`}
                 onClick={addToFavorites}

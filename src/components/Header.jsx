@@ -1,7 +1,7 @@
 import style from './Header.module.css'
 import { Link, useNavigate } from 'react-router-dom';
 
-function Header({ globalSearchTerm, setGlobalSearchTerm }) {
+function Header({ globalSearchTerm, setGlobalSearchTerm, cartCount = 0 }) {
 
   const navigate = useNavigate();
 
@@ -36,7 +36,7 @@ function Header({ globalSearchTerm, setGlobalSearchTerm }) {
             <li>
               <Link className={style.cartBox} to="/sepet">
                 <span className={style.menuText}>Sepet</span>
-                <span className={style.cartProductNumber}>0</span>
+                <span className={style.cartProductNumber}>{cartCount}</span>
               </Link>
             </li>
             <li>

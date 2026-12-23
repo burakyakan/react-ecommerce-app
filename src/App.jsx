@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import Header from './components/Header.jsx'
 import Home from './pages/Home.jsx'
@@ -16,11 +16,13 @@ import Cart from './pages/Cart.jsx'
 import { Routes, Route } from 'react-router-dom'
 import Favorites from './pages/Favorites.jsx'
 import Account from './pages/Account.jsx'
+import { CartContext } from './context/CartContext.js'
 
 
 function App() {
-
+  const { cartItems } = useContext(CartContext);
   const [globalSearchTerm, setGlobalSearchTerm] = useState("");
+  const cartCount = cartItems.reduce((count, item) => count + (Number(item.quantity) || 0), 0);
 
   const [favorites, setFavorites] = useState(() => {
     try {
@@ -56,11 +58,11 @@ function App() {
     <div>
       <ScrollToTop></ScrollToTop>
       <AnnouncementBar></AnnouncementBar>
-      <Header globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm}></Header>
+      <Header globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm} cartCount={cartCount}></Header>
       <Routes>
         <Route path='/' element={<Home globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm} favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
         <Route path="/urun/:category/:brand/:title/:id" element={<ProductsDetailed globalSearchTerm={globalSearchTerm} setGlobalSearchTerm={setGlobalSearchTerm} favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
-        <Route path='/sepet' element={<Cart />} />
+        <Route path='/sepet' element={<Cart favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
         <Route path='/favorilerim' element={<Favorites favorites={favorites} onToggleFavorite={handleToggleFavorite} />} />
         <Route path='/hesabim' element={<Account />} />
         <Route path="/sss" element={<FAQ />} />

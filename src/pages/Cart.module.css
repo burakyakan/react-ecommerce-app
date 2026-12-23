@@ -1,136 +1,237 @@
 .mainBox {
+  padding-bottom: 48px;
+
   & h2 {
-    font-size: 4rem;
+    margin: 28px 0;
     color: #555454;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    text-align: center;
   }
 }
 
 .contentBox {
   display: grid;
-  grid-template-columns: 3fr 1.3fr;
-  margin-left: 50px;
-  margin-right: 50px;
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 1.3fr);
+  align-items: start;
+  gap: 20px;
+  margin: 0 32px;
+}
+
+.itemsBox {
+  min-width: 0;
+}
+
+.emptyCart {
+  margin: 20px;
+  padding: 48px 24px;
+  border: 1px dashed #c2c2c2;
+  border-radius: 24px;
+  color: #65522d;
+  text-align: center;
+  font-size: 1.2rem;
 }
 
 .cartInfoBox {
-  height: 500px;
-  border: 2px solid rgb(251, 251, 251);
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  margin: 20px;
-  padding: 25px;
-  border-radius: 40px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  
+  align-self: start;
+  gap: 20px;
+  margin: 20px 0;
+  padding: 28px;
+  border: 2px solid rgb(251, 251, 251);
+  border-radius: 32px;
+  background-color: #fff;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.summaryHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 
   & h3 {
+    margin: 0;
     color: #65522d;
-    font-size: 3rem;
-    line-height: 100%;
-    justify-content: start;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1.1;
+  }
+
+  & span {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #f5f0e5;
+    color: #65522d;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+.summaryRows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summaryRow,
+.summaryTotal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  color: #565b64;
+  font-size: 1rem;
+
+  & strong {
+    color: #2d2d2d;
+    text-align: right;
+  }
+}
+
+.summaryRow strong {
+  max-width: 58%;
+  font-size: 0.95rem;
+}
+
+.summaryRow strong.freeShipping {
+  color: #65522d;
+}
+
+.summaryTotal {
+  padding-top: 16px;
+  border-top: 1px solid #e6e1d7;
+  color: #2d2d2d;
+  font-size: 1.05rem;
+  font-weight: 600;
+
+  & strong {
+    color: #65522d;
+    font-size: 1.25rem;
+  }
+}
+
+.shippingNote {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid #dbaa22;
+  border-radius: 4px 12px 12px 4px;
+  background-color: #faf7ef;
+  color: #65522d;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cartLimitNote {
+  margin: -8px 0 0;
+  color: #65522d;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.promoCodeBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  & label {
+    color: #565b64;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+.promoInputRow {
+  display: flex;
+  gap: 8px;
+
+  & input {
+    min-width: 0;
+    flex: 1;
+    padding: 11px 13px;
+    border: 1px solid #d7d2c8;
+    border-radius: 12px;
+    outline-color: #91743f;
+    color: #2d2d2d;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+  }
+
+  & button {
+    padding: 0 16px;
+    border: 1px solid #91743f;
+    border-radius: 12px;
+    background-color: #fff;
+    color: #65522d;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background-color: #91743f;
+      color: #fff;
+    }
   }
 }
 
 .toCheckOutButton {
+  width: 100%;
+  min-height: 48px;
   border: none;
-  border-radius: 50px;
+  border-radius: 14px;
   background-color: #65522d;
-  color: white;
-  font-weight: bold;
-  font-size: 1rem;
-  width: 330px;
-  height: 40px;
+  color: #fff;
   cursor: pointer;
-  align-self: flex-end;
-}
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 
-.promoCodeBox {
-  border-radius: 30px;
-  border: 1px solid salmon;
-  padding: 3px 3px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-
-  & button {
-    border-radius: 30px;
-    border: 1px solid salmon;
-    padding: 5px;
-    background-color: salmon;
-    cursor: pointer;
-    font-size: 1.2rem;
-    color: white;
-    font-weight: 500;
-  }
-
-  & input {
-    background-color: none;
-    border: 1px solid #c2c2c2;
-    padding: 5px 7px;
-    border-radius: 30px;
-    font-weight: bold;
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    width: 230px;
+  &:hover {
+    background-color: #91743f;
+    transform: translateY(-1px);
   }
 }
 
 @media (max-width: 900px) {
   .contentBox {
     grid-template-columns: minmax(0, 1fr);
-    margin-left: 24px;
-    margin-right: 24px;
+    margin: 0 24px;
   }
 
   .cartInfoBox {
-    min-width: 0;
-    height: auto;
-    min-height: 360px;
-  }
-
-  .toCheckOutButton {
-    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0 20px;
   }
 }
 
 @media (max-width: 600px) {
-  .mainBox h2 {
-    font-size: clamp(2rem, 9vw, 3rem);
-  }
-
   .contentBox {
-    margin-left: 12px;
-    margin-right: 12px;
+    margin: 0 12px;
   }
 
   .cartInfoBox {
-    margin: 12px 0;
+    gap: 18px;
     padding: 20px;
-    border-radius: 28px;
+    border-radius: 26px;
   }
 
-  .cartInfoBox h3 {
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  .summaryHeading {
+    align-items: flex-start;
+    flex-wrap: wrap;
   }
 
-  .toCheckOutButton {
-    width: 100%;
-    align-self: stretch;
+  .summaryRow {
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .promoCodeBox {
+  .summaryRow strong {
     max-width: 100%;
+    text-align: left;
   }
 
-  .promoCodeBox input {
-    min-width: 0;
-    width: 100%;
-    font-size: 1rem;
-  }
-
-  .promoCodeBox button {
-    flex-shrink: 0;
-    font-size: 1rem;
+  .promoInputRow button {
+    padding: 0 12px;
   }
 }

@@ -31,6 +31,12 @@
 }
 
 .addToBasketButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    white-space: nowrap;
     background-color: rgb(219, 170, 34);
     color: rgb(255, 255, 255);
     border: none;
@@ -52,6 +58,22 @@
 .addToBasketButton:hover {
     background-color: rgb(165, 128, 27);
     background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1wbHVzLWljb24gbHVjaWRlLXBsdXMiPjxwYXRoIGQ9Ik01IDEyaDE0Ii8+PHBhdGggZD0iTTEyIDV2MTQiLz48L3N2Zz4=");
+}
+
+.addedToCart {
+    gap: 6px;
+    padding-right: 10px;
+    background-image: none;
+}
+
+.addToBasketButton.addedToCart,
+.addToBasketButton.addedToCart:hover {
+    background-image: none;
+}
+
+.addToBasketButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 .added {
