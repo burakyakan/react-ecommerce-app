@@ -66,7 +66,7 @@ function Footer() {
         </a>
       </div>
 
-      <p className={style.legalNo}>BirazıBurada E-Ticaret Hizmetleri Anonim Şirketi, MERSİS No: 0622058421000015</p>
+      <p className={style.legalNo}>Demo e-ticaret projesidir; gerçek satış yapılmaz. • Demo project for portfolio purposes only.</p>
 
       <div>
 
