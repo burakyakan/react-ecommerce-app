@@ -90,29 +90,15 @@ ecommerce-storefront/
    git clone https://github.com/burakyakan/ecommerce-storefront.git
    cd ecommerce-storefront
    ```
-
 2. **Install dependencies**
 
    ```bash
    npm install
    ```
-
 3. **Run the development server**
 
    ```bash
    npm run dev
-   ```
-
-4. **Build for production**
-
-   ```bash
-   npm run build
-   ```
-
-5. **Preview the production build**
-
-   ```bash
-   npm run preview
    ```
 
 ## 📄 License
