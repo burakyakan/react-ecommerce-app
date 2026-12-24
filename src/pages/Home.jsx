@@ -4,11 +4,6 @@ import productsData from '../data/products.json';
 import style from './Home.module.css';
 import Filter from '../components/Filter';
 
-//TODO: Sepete Ekleme ve Likelama fonksiyonu.
-//TODO: Sepet, favoriler ve hesabım düğmeleri çalıştır.
-//TODO: Başa dön butonu (ayrıca text sayfaları için.)
-
-
 function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onToggleFavorite }) {
 
   const [category, setCategory] = useState(() => sessionStorage.getItem("f_category") || "all");
@@ -49,9 +44,6 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
     }
   }
 
-
-
-
   useEffect(() => {
     sessionStorage.setItem("f_category", category);
     sessionStorage.setItem("f_sortType", sortType);
@@ -60,7 +52,6 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
     sessionStorage.setItem("f_color", selectedColor);
     sessionStorage.setItem("f_rating", selectedRating);
   }, [category, sortType, inCategorySearchTerm, selectedBrand, selectedColor, selectedRating]);
-
 
   const globalFilteredProducts = productsData.filter(item => {
     const searchTerm = globalSearchTerm.toLowerCase().trim().split(/\s+/);
@@ -74,8 +65,6 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
       productValues.some(attribute => attribute.includes(word))
     );
   });
-
-
 
   const categoryFilteredProducts = category === "all" ? productsData : productsData.filter(item => item.category === category);
   const productsForFiltering = globalSearchTerm.trim() ? globalFilteredProducts : categoryFilteredProducts;
@@ -110,10 +99,6 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
     return matchesBrand && matchesColor && matchesRating;
   });
 
-
-
-
-
   const sortedProducts = [...filteredProducts].sort((a, b) => {
       if (sortType === "priceAsc") return a.price - b.price;
       if (sortType === "priceDesc") return b.price - a.price;
@@ -131,8 +116,6 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
     ? `Arama Sonucu: "${globalSearchTerm}"` 
     : (category === "all" ? "Tüm Ürünler" : category);
 
-
-
   return (
 
     <div>
@@ -149,7 +132,7 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
           <select className={style.brandSelect} value={selectedBrand} onChange={(e) => setSelectedBrand(e.target.value)}>
             <option value="">Marka</option>
             {availableBrands.map(brand => (
-              <option key={brand} value={brand}>{brand}</option>
+              <option aria-label="Marka seçin" key={brand} value={brand}>{brand}</option>
             ))}
           </select>
         </div>
@@ -158,7 +141,7 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
           <select className={style.colorSelect} value={selectedColor} onChange={(e) => setSelectedColor(e.target.value)}>
             <option value="">Renk</option>
             {availableColors.map(color => (
-              <option key={color} value={color}>{color}</option>
+              <option aria-label="Renk seçin" key={color} value={color}>{color}</option>
             ))}
           </select>
         </div>
@@ -210,14 +193,7 @@ function Home({ globalSearchTerm = "", setGlobalSearchTerm, favorites = [], onTo
         }
       </div>
     </div>
-
-
-
-
-
-
   );
-
 }
 
 export default Home
